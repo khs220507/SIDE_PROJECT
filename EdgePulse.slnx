@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/frontend/">
+    <Project Path="frontend/EdgePulse.Monitor.Wpf/EdgePulse.Monitor.Wpf.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,46 @@
+services:
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: edgepulse-backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://edgepulse:edgepulse@postgres:5432/edgepulse
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - postgres
+      - redis
+
+  postgres:
+    image: postgres:16
+    container_name: edgepulse-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: edgepulse
+      POSTGRES_USER: edgepulse
+      POSTGRES_PASSWORD: edgepulse
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  redis:
+    image: redis:7
+    container_name: edgepulse-redis
+    ports:
+      - "6379:6379"
+
+  edge-agent:
+    build:
+      context: ../edge-agent
+      dockerfile: Dockerfile
+    container_name: edgepulse-edge-agent
+    environment:
+      API_BASE_URL: http://backend:8000/api/v1
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

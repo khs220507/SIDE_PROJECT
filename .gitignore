@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.db
+.env
+postgres_data/
+bin/
+obj/
+.dotnet/
+.vs/
+node_modules/
+dist/
+build/
